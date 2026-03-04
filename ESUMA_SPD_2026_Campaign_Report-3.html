@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Perseverance Days 2026 — Campaign Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B2A3D;
+    --ink-light: #3D5068;
+    --muted: #7A8EA3;
+    --white: #FFFFFF;
+    --off-white: #F7F8FA;
+    --snow: #EEF1F5;
+    --teal: #0D9488;
+    --teal-dark: #0F766E;
+    --teal-light: #5EEAD4;
+    --sky: #0EA5E9;
+    --sky-dark: #0369A1;
+    --indigo: #6366F1;
+    --violet: #8B5CF6;
+    --amber: #F59E0B;
+    --amber-light: #FDE68A;
+    --rose: #F43F5E;
+    --emerald: #10B981;
+    --emerald-dark: #047857;
+    --slate: #334155;
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.04);
+    --card-shadow-hover: 0 4px 12px rgba(0,0,0,0.08), 0 12px 28px rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--off-white);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(140deg, #0F172A 0%, #1E3A5F 35%, #0F766E 70%, #10B981 100%);
+    color: var(--white);
+    padding: 72px 32px 84px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -30%;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 60%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40%; left: -20%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 60%);
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero .year {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 900;
+    color: var(--amber);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 400;
+    opacity: 0.75;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 20px 12px;
+    backdrop-filter: blur(8px);
+  }
+  .hero-stat .num {
+    font-family: 'Inter', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  .section { padding: 56px 0; }
+  .section-label {
+    font-size: 11px; font-weight: 800; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-bottom: 6px;
+    display: inline-block; padding: 3px 10px; border-radius: 4px;
+  }
+  .label-teal { color: var(--teal-dark); background: rgba(13,148,136,0.1); }
+  .label-sky { color: var(--sky-dark); background: rgba(14,165,233,0.1); }
+  .label-indigo { color: var(--indigo); background: rgba(99,102,241,0.1); }
+  .label-amber { color: #B45309; background: rgba(245,158,11,0.1); }
+  .label-rose { color: var(--rose); background: rgba(244,63,94,0.1); }
+  .label-emerald { color: var(--emerald-dark); background: rgba(16,185,129,0.1); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 32px;
+    max-width: 580px;
+    line-height: 1.65;
+  }
+  .divider { height: 1px; background: var(--snow); margin: 0; }
+
+  /* ── QR SECTION ── */
+  .qr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .qr-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    border-top: 4px solid;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .qr-card:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
+  .qr-card:nth-child(1) { border-top-color: var(--sky); }
+  .qr-card:nth-child(2) { border-top-color: var(--teal); }
+  .qr-card:nth-child(3) { border-top-color: var(--indigo); }
+  .qr-card .qr-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .qr-card:nth-child(1) .qr-num { color: var(--sky); }
+  .qr-card:nth-child(2) .qr-num { color: var(--teal); }
+  .qr-card:nth-child(3) .qr-num { color: var(--indigo); }
+  .qr-card .qr-label { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-top: 6px; }
+  .qr-card .qr-desc { font-size: 0.78rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+
+  .qr-total {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--slate) 100%);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .qr-total .qr-num { font-family: 'Inter', sans-serif; font-size: 3rem; font-weight: 900; color: var(--amber); }
+  .qr-total .qr-label { font-size: 0.9rem; font-weight: 600; opacity: 0.7; margin-top: 4px; }
+
+  /* ── BAR CHART ── */
+  .bar-chart { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 190px 1fr 42px; align-items: center; gap: 12px; }
+  .bar-label { font-size: 0.82rem; font-weight: 600; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+  .bar-track { height: 28px; background: var(--snow); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; }
+  .bar-val { font-size: 0.82rem; font-weight: 800; color: var(--ink); }
+
+  /* ── TOUCH CARDS ── */
+  .touch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .touch-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+  }
+  .touch-card .touch-num { font-family: 'Inter', sans-serif; font-size: 2.8rem; font-weight: 900; }
+  .touch-card:nth-child(1) .touch-num { color: var(--teal); }
+  .touch-card:nth-child(2) .touch-num { color: var(--amber); }
+  .touch-card .touch-label { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-top: 4px; }
+  .touch-card .touch-desc { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+
+  /* ── SUMMARY ROW ── */
+  .summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .summary-item {
+    background: var(--white); border-radius: 14px; padding: 22px; text-align: center;
+    box-shadow: var(--card-shadow);
+  }
+  .summary-item .si-num { font-family: 'Inter', sans-serif; font-size: 2rem; font-weight: 900; color: var(--emerald-dark); }
+  .summary-item .si-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  /* ── CAREER CLOUD ── */
+  .career-cloud { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; padding: 12px 0; }
+  .career-tag {
+    padding: 7px 16px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    border: 1px solid var(--snow); background: var(--white);
+    transition: all 0.2s; cursor: default; color: var(--ink-light);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .career-tag:hover { background: var(--ink); color: var(--white); border-color: var(--ink); transform: scale(1.04); }
+  .career-tag.lg { font-size: 0.95rem; padding: 9px 20px; font-weight: 800; background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .career-tag.md { font-weight: 700; background: var(--snow); color: var(--ink); border-color: var(--snow); }
+
+  /* ── DONUT ── */
+  .donut-section { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; }
+  .donut-svg { width: 240px; height: 240px; }
+  .donut-svg circle { fill: none; stroke-width: 36; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); }
+  .legend-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+
+  /* ── TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .data-table th {
+    text-align: left; font-weight: 700; padding: 12px 16px;
+    border-bottom: 2px solid var(--ink); font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted);
+  }
+  .data-table td { padding: 11px 16px; border-bottom: 1px solid var(--snow); }
+  .data-table tr:hover td { background: rgba(13,148,136,0.03); }
+  .badge {
+    display: inline-block; padding: 3px 12px; border-radius: 6px;
+    font-size: 0.72rem; font-weight: 700;
+  }
+  .badge-teal { background: rgba(13,148,136,0.1); color: var(--teal-dark); }
+
+  /* ── WORD CLOUD ── */
+  .word-cloud {
+    display: flex; flex-wrap: wrap; gap: 10px 16px;
+    justify-content: center; align-items: center;
+    padding: 44px 28px;
+    background: linear-gradient(140deg, #0F172A 0%, #1E3A5F 50%, #0F766E 100%);
+    border-radius: 20px; min-height: 260px;
+  }
+  .word-cloud .word {
+    font-weight: 700; padding: 3px 8px; border-radius: 4px;
+    cursor: default; line-height: 1.3; transition: transform 0.15s;
+  }
+  .word-cloud .word:hover { transform: scale(1.08); }
+  .w-6 { font-size: 34px; color: var(--amber); }
+  .w-5 { font-size: 27px; color: var(--white); }
+  .w-4 { font-size: 22px; color: var(--teal-light); }
+  .w-3 { font-size: 18px; color: rgba(255,255,255,0.7); }
+  .w-2 { font-size: 15px; color: var(--amber-light); opacity: 0.8; }
+  .w-1 { font-size: 13px; color: rgba(255,255,255,0.45); }
+  .w-fr { font-style: italic; }
+
+  /* ── QUOTE CARDS ── */
+  .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 24px; }
+  .quote-card {
+    background: var(--white); border-radius: 14px;
+    padding: 20px 22px; box-shadow: var(--card-shadow);
+    border-left: 4px solid;
+    transition: transform 0.2s;
+  }
+  .quote-card:hover { transform: translateY(-2px); }
+  .quote-card:nth-child(1) { border-left-color: var(--sky); }
+  .quote-card:nth-child(2) { border-left-color: var(--teal); }
+  .quote-card:nth-child(3) { border-left-color: var(--amber); }
+  .quote-card:nth-child(4) { border-left-color: var(--indigo); }
+  .quote-card:nth-child(5) { border-left-color: var(--emerald); }
+  .quote-card:nth-child(6) { border-left-color: var(--rose); }
+  .quote-card:nth-child(7) { border-left-color: var(--violet); }
+  .quote-card:nth-child(8) { border-left-color: var(--sky); }
+  .quote-card p { font-size: 0.86rem; color: var(--ink-light); font-style: italic; line-height: 1.65; }
+
+  /* ── COLORED SECTION BG ── */
+  .bg-warm { background: #FFFBF5; }
+  .bg-cool { background: #F0F9FF; }
+  .bg-mint { background: #F0FDF9; }
+  .bg-lavender { background: #F5F3FF; }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--off-white);
+    border-top: 1px solid var(--snow);
+  }
+  .report-footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .report-footer p { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+  /* ── FADE ── */
+  .fade-in { opacity: 0; transform: translateY(16px); animation: fadeUp 0.6s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  @media print { .hero { break-after: avoid; } .section { break-inside: avoid; } }
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .qr-grid { grid-template-columns: 1fr; }
+    .touch-grid { grid-template-columns: 1fr; }
+    .summary-row { grid-template-columns: 1fr; }
+    .donut-section { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 130px 1fr 36px; }
+    .bar-label { font-size: 0.74rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-inner fade-in">
+    <div class="hero-badge">Campaign Statistics Report</div>
+    <h1>School Perseverance Days</h1>
+    <div class="year">2026</div>
+    <p class="hero-sub">An overview of the "Expand Your Horizons" campaign — how communities engaged with the digital platforms, QR codes, airport kiosks, career quiz, and encouragement messages.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">3,123+</div>
+        <div class="label">Total Engagements</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">1,282</div>
+        <div class="label">QR Code Scans</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">1,600+</div>
+        <div class="label">Touchscreen Interactions</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">241</div>
+        <div class="label">Kamiik Draw Entries</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══ QR CODES ═══ -->
+<div class="section fade-in">
+  <div class="section-label label-sky">QR Code Performance</div>
+  <h2 class="section-title">Scan Breakdown by Touchpoint</h2>
+  <p class="section-desc">Three QR codes were placed on posters, floor decals, and email banners — each one leading to a different experience.</p>
+
+  <div class="qr-grid">
+    <div class="qr-card">
+      <div class="qr-num">405</div>
+      <div class="qr-label">Official Poster</div>
+      <div class="qr-desc">The "Expand Your Horizons" poster with the child holding the ice block and volleyball. Led to the encouragement message form.</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-num">732</div>
+      <div class="qr-label">Airport Floor Decal</div>
+      <div class="qr-desc">Circular floor sticker placed at airports. Led to the Ayaguta career quiz.</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-num">145</div>
+      <div class="qr-label">Organization QR Codes</div>
+      <div class="qr-desc">QR codes at community organizations. Led to the "Pirursaliravit" YouTube video.</div>
+    </div>
+  </div>
+  <div class="qr-total">
+    <div class="qr-num">1,282</div>
+    <div class="qr-label">Total QR Code Scans Across All Touchpoints</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ TOUCHSCREEN ═══ -->
+<div class="section bg-warm fade-in" style="margin: 0 -28px; padding: 56px 28px;">
+  <div class="section-label label-amber">Airport Touchscreen Kiosk</div>
+  <h2 class="section-title">Ayaguta — Interactive Career Quiz at the Airport</h2>
+  <p class="section-desc">Touchscreen kiosks at airports let people play the career quiz while waiting for flights or loved ones. Participants could enter a draw to win custom-made Kamiik.</p>
+  <div class="touch-grid">
+    <div class="touch-card">
+      <div class="touch-num">1,600+</div>
+      <div class="touch-label">Total Interactions</div>
+      <div class="touch-desc">Taps, quiz completions, and navigation across both airport kiosk locations over the campaign period.</div>
+    </div>
+    <div class="touch-card">
+      <div class="touch-num">241</div>
+      <div class="touch-label">People Entered the Kamiik Draw</div>
+      <div class="touch-desc">Unique email addresses submitted by people who completed the quiz and signed up for a chance to win custom Kamiik.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ CAREER OVERVIEW ═══ -->
+<div class="section fade-in">
+  <div class="section-label label-emerald">Career Avatar Builder</div>
+  <h2 class="section-title">What Students Want to Become</h2>
+  <p class="section-desc">Students took a quiz based on their interests to discover a future career, then created a personalized avatar of themselves in that role.</p>
+  <div class="summary-row">
+    <div class="summary-item"><div class="si-num">287</div><div class="si-label">Avatars Created</div></div>
+    <div class="summary-item"><div class="si-num">55</div><div class="si-label">Different Careers Chosen</div></div>
+    <div class="summary-item"><div class="si-num">14</div><div class="si-label">Communities Represented</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ TOP CAREERS ═══ -->
+<div class="section bg-cool fade-in" style="margin: 0 -28px; padding: 56px 28px;">
+  <h2 class="section-title">Most Popular Career Aspirations</h2>
+  <p class="section-desc">What careers did students dream about the most? Here are the top choices across all schools.</p>
+  <div class="bar-chart" id="careerBars"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ ALL CAREERS ═══ -->
+<div class="section fade-in">
+  <h2 class="section-title">All Career Choices</h2>
+  <p class="section-desc">A complete view of every career aspiration selected by students — from Wildlife Biologist to Radio Broadcaster.</p>
+  <div class="career-cloud" id="careerCloud"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ CAREER CATEGORIES ═══ -->
+<div class="section bg-lavender fade-in" style="margin: 0 -28px; padding: 56px 28px;">
+  <div class="donut-section">
+    <div>
+      <div class="section-label label-indigo">Career Categories</div>
+      <h2 class="section-title">What Domains Attract Students?</h2>
+      <p class="section-desc">Grouping all career choices into broader categories reveals what domains attract students the most.</p>
+      <div class="legend" id="catLegend"></div>
+    </div>
+    <div class="donut-wrap">
+      <svg class="donut-svg" viewBox="0 0 240 240" id="donutChart"></svg>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ COMMUNITY ═══ -->
+<div class="section fade-in">
+  <h2 class="section-title">Participation by Community</h2>
+  <p class="section-desc">Engagement across the 14 communities involved in the project.</p>
+  <div class="bar-chart" id="communityBars"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ SCHOOL TABLE ═══ -->
+<div class="section bg-mint fade-in" style="margin: 0 -28px; padding: 56px 28px;">
+  <h2 class="section-title">School &amp; Community Breakdown</h2>
+  <p class="section-desc">Detailed view of participation per school within each community.</p>
+  <div style="overflow-x:auto;">
+    <table class="data-table" id="detailTable">
+      <thead><tr><th>Community</th><th>School</th><th>Characters</th><th>Top Career</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ ENCOURAGEMENT ═══ -->
+<div class="section fade-in">
+  <div class="section-label label-rose">Words of Encouragement</div>
+  <h2 class="section-title">74 Messages from the Community</h2>
+  <p class="section-desc">Parents, educators, and community members submitted heartfelt messages for students through the poster QR code and email banner. Messages came in English, French, and Inuktitut.</p>
+
+  <div class="summary-row" style="margin-bottom: 28px;">
+    <div class="summary-item"><div class="si-num" style="color:var(--rose);">74</div><div class="si-label">Messages Submitted</div></div>
+    <div class="summary-item"><div class="si-num" style="color:var(--indigo);">3</div><div class="si-label">Languages Used</div></div>
+    <div class="summary-item"><div class="si-num" style="color:var(--teal);">6 weeks</div><div class="si-label">Span of Submissions</div></div>
+  </div>
+
+  <div class="section-label label-amber" style="margin-bottom: 14px;">Word Map — Most Common Themes</div>
+  <div class="word-cloud">
+    <span class="word w-6">Believe in you</span>
+    <span class="word w-3">Future</span>
+    <span class="word w-5">Keep going</span>
+    <span class="word w-4 w-fr">Courage</span>
+    <span class="word w-6">Proud of you</span>
+    <span class="word w-2">Yourself</span>
+    <span class="word w-4 w-fr">Bravo</span>
+    <span class="word w-5">You can do it</span>
+    <span class="word w-3 w-fr">Capable</span>
+    <span class="word w-4">Believe in yourself</span>
+    <span class="word w-2">Perseverance</span>
+    <span class="word w-3">Education</span>
+    <span class="word w-5">You've got this</span>
+    <span class="word w-2">Dreams</span>
+    <span class="word w-3">Don't give up</span>
+    <span class="word w-1">Love yourself</span>
+    <span class="word w-4">Keep pushing</span>
+    <span class="word w-2">Strong</span>
+    <span class="word w-3">Stay in school</span>
+    <span class="word w-1">Superstar</span>
+    <span class="word w-2">Atii!</span>
+    <span class="word w-1">Kajusitsiagitsi</span>
+    <span class="word w-3">Be brave</span>
+    <span class="word w-2 w-fr">T'es capable</span>
+    <span class="word w-1">Keep it up</span>
+    <span class="word w-2">Resilient</span>
+  </div>
+
+  <div class="section-label label-teal" style="margin-top: 32px; margin-bottom: 14px;">A Few Standout Messages</div>
+  <div class="quote-grid">
+    <div class="quote-card"><p>"I am a 60s child scoop survivor. My schooling helped me get through many challenges and now I am a successful Sales Director and I even own my business. Don't quit, and if you did give yourself a chance! Get back to school."</p></div>
+    <div class="quote-card"><p>"Believe in yourself. You can achieve all things. Our ancestors are proud of you."</p></div>
+    <div class="quote-card"><p>"Your efforts matter. Your dreams matter. And your future matters. Keep believing in yourself. Keep trying. Keep moving forward, one step at a time."</p></div>
+    <div class="quote-card"><p>"Atii!! You can do it! Whatever it is you think you can't"</p></div>
+    <div class="quote-card"><p>"kajungursaivunga pijariitsiaqujitsunga ilinniavimmit taqanagaluarpa — one day at a time"</p></div>
+    <div class="quote-card"><p>"Keep pushing. We need more scientists from the communities."</p></div>
+    <div class="quote-card"><p>"Take care of yourself, love yourself, believe in yourself, open up to people you feel safe with, ask for help and support, and never give up."</p></div>
+    <div class="quote-card"><p>"You are capable, resilient and unique — gifted with the power to shape the future."</p></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="report-footer">
+  <div class="footer-brand">School Perseverance Days 2026</div>
+  <p>February 2026</p>
+</footer>
+
+<script>
+const careerData = [
+  ["Wildlife Biologist",22],["Teacher",22],["Archaeologist",15],["Scientist",14],
+  ["Climate Researcher",11],["Police Officer",10],["Inuktitut Translator",10],
+  ["Hunter/Trapper",8],["Librarian",8],["Filmmaker",7],["Geologist",7],
+  ["Museum Worker",7],["Artist",7],["Nunavik Parks Guide",7],["Heavy Vehicle Mechanic",7],
+  ["Commercial Fisher",6],["Wellness Worker",6],["Mental Health Counselor",6],
+  ["Social Worker",6],["Cultural Program Teacher",6],["Community Health Worker",6],
+  ["Search and Rescue Worker",5],["Building Inspector",5],["School Principal",5],
+  ["Journalist",5],["Welder",4],["Renewable Energy Technician",4],["Electrician",4],
+  ["Sports Coach",4],["Literacy Coordinator",4],["Truck Driver",3],["Airplane Pilot",3],
+  ["Mine Operator",3],["Boat Operator",3],["Airport Worker",3],["Municipal Worker",3],
+  ["Heavy Equipment Operator",3],["Radio Broadcaster",3],["Wildlife Monitor",2],
+  ["Doctor",2],["Catering Worker",2],["Firefighter",2],["Emergency Responder",2],
+  ["Mason",2],["Seamstresser",2],["Cook",2],["Summer Camp Counselor",1],
+  ["IT Technician",1],["Drone Operator",1],["Video Game Developer",1],
+  ["Heating Technician",1],["Plumber",1],["Secretary",1],["Hotel Manager",1],["Accountant",1]
+];
+const communityData = [
+  ["Kuujjuaq",44,"Archaeologist"],["Tasiujaq",44,"Teacher"],["Puvirnituq",41,"Wildlife Biologist"],
+  ["Quaqtaq",31,"Teacher"],["Kangiqsualujjuaq",29,"Archaeologist"],["Inukjuak",28,"Community Health Worker"],
+  ["Kangiqsujuaq",20,"Nunavik Parks Guide"],["Ivujivik",13,"Social Worker"],
+  ["Akulivik",13,"Welder"],["Umiujaq",6,"Wildlife Biologist"],["Kangirsuk",5,"Artist"],
+  ["Kuujjuaraapik",5,"Climate Researcher"],["Salluit",4,"Librarian"],["Aupaluk",4,"Museum Worker"]
+];
+const schoolData = [
+  ["Tasiujaq","Ajagutak",44,"Teacher"],["Quaqtaq","Isummasaqvik",31,"Teacher"],
+  ["Puvirnituq","Iguarsivik",31,"Wildlife Biologist"],["Kuujjuaq","Pitakallak",30,"Archaeologist"],
+  ["Kangiqsualujjuaq","Ulluriaq",29,"Archaeologist"],["Inukjuak","Uquutaq",22,"Community Health Worker"],
+  ["Kangiqsujuaq","Arsaniq",20,"Nunavik Parks Guide"],["Kuujjuaq","Jaanimmarik",14,"Archaeologist"],
+  ["Ivujivik","Nuvviti",13,"Social Worker"],["Akulivik","Tukisiniarvik",13,"Welder"],
+  ["Puvirnituq","Ikaarvik",10,"Wildlife Biologist"],["Inukjuak","Innalik",6,"Climate Researcher"],
+  ["Umiujaq","Kiluutaq",6,"Wildlife Biologist"],["Kangirsuk","Sautjuit",5,"Wildlife Monitor"],
+  ["Kuujjuaraapik","Asimauttaq",5,"Climate Researcher"],["Salluit","Ikusik",4,"Scientist"],
+  ["Aupaluk","Tarsakallak",4,"Climate Researcher"]
+];
+
+const barColors = ['#0EA5E9','#0D9488','#6366F1','#F59E0B','#F43F5E','#10B981','#8B5CF6','#0369A1','#B45309','#047857','#4F46E5','#DC2626','#0891B2','#7C3AED','#059669'];
+
+// Career bars
+const maxC = careerData[0][1];
+const barEl = document.getElementById('careerBars');
+careerData.slice(0, 15).forEach(([name, count], i) => {
+  const row = document.createElement('div');
+  row.className = 'bar-row';
+  row.innerHTML = `<div class="bar-label">${name}</div><div class="bar-track"><div class="bar-fill" style="width:${count/maxC*100}%;background:${barColors[i]};"></div></div><div class="bar-val">${count}</div>`;
+  barEl.appendChild(row);
+});
+
+// Career cloud
+const cloudEl = document.getElementById('careerCloud');
+careerData.forEach(([name, count]) => {
+  const tag = document.createElement('span');
+  tag.className = 'career-tag' + (count >= 10 ? ' lg' : count >= 5 ? ' md' : '');
+  tag.textContent = `${name} (${count})`;
+  cloudEl.appendChild(tag);
+});
+
+// Community bars
+const maxComm = communityData[0][1];
+const commEl = document.getElementById('communityBars');
+communityData.forEach(([name, count], i) => {
+  const row = document.createElement('div');
+  row.className = 'bar-row';
+  row.innerHTML = `<div class="bar-label">${name}</div><div class="bar-track"><div class="bar-fill" style="width:${count/maxComm*100}%;background:${barColors[i]};"></div></div><div class="bar-val">${count}</div>`;
+  commEl.appendChild(row);
+});
+
+// Donut
+const categories = {
+  'Education': ['Teacher','School Principal','Literacy Coordinator','Cultural Program Teacher','Sports Coach'],
+  'Health & Wellness': ['Wellness Worker','Community Health Worker','Mental Health Counselor','Doctor','Social Worker'],
+  'Science & Environment': ['Wildlife Biologist','Scientist','Climate Researcher','Geologist','Renewable Energy Technician','Wildlife Monitor'],
+  'Culture & Language': ['Inuktitut Translator','Archaeologist','Museum Worker','Librarian','Journalist','Radio Broadcaster','Filmmaker','Artist'],
+  'Trades & Industry': ['Electrician','Heavy Vehicle Mechanic','Heavy Equipment Operator','Mine Operator','Building Inspector','Mason','Welder','Plumber','Heating Technician'],
+  'Land & Sea': ['Hunter/Trapper','Commercial Fisher','Boat Operator','Nunavik Parks Guide'],
+  'Public Safety': ['Police Officer','Firefighter','Search and Rescue Worker','Emergency Responder'],
+  'Other': []
+};
+const catColors = ['#0EA5E9','#0D9488','#F59E0B','#6366F1','#F43F5E','#10B981','#8B5CF6','#94A3B8'];
+const catNames = Object.keys(categories);
+const catCounts = {};
+catNames.forEach(c => catCounts[c] = 0);
+careerData.forEach(([career, count]) => {
+  let found = false;
+  for (const [cat, list] of Object.entries(categories)) {
+    if (list.includes(career)) { catCounts[cat] += count; found = true; break; }
+  }
+  if (!found) catCounts['Other'] += count;
+});
+const total = 287;
+const R = 96;
+const circumference = 2 * Math.PI * R;
+let offset = 0;
+const donutSvg = document.getElementById('donutChart');
+const legendEl = document.getElementById('catLegend');
+catNames.forEach((cat, i) => {
+  const count = catCounts[cat];
+  if (count === 0) return;
+  const dashLen = (count / total) * circumference;
+  const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  circle.setAttribute('r', R); circle.setAttribute('cx', 120); circle.setAttribute('cy', 120);
+  circle.setAttribute('stroke', catColors[i]);
+  circle.setAttribute('stroke-dasharray', `${dashLen} ${circumference - dashLen}`);
+  circle.setAttribute('stroke-dashoffset', `-${offset}`);
+  donutSvg.appendChild(circle);
+  offset += dashLen;
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  item.innerHTML = `<span class="legend-dot" style="background:${catColors[i]}"></span>${cat} (${count})`;
+  legendEl.appendChild(item);
+});
+donutSvg.style.transform = 'rotate(-90deg)';
+const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+g.setAttribute('transform','rotate(90 120 120)');
+const ct = document.createElementNS('http://www.w3.org/2000/svg','text');
+ct.setAttribute('x','120'); ct.setAttribute('y','125'); ct.setAttribute('text-anchor','middle');
+ct.setAttribute('font-size','36'); ct.setAttribute('font-family','Inter, sans-serif'); ct.setAttribute('font-weight','900');
+ct.setAttribute('fill','#1B2A3D'); ct.textContent = total;
+g.appendChild(ct);
+const st = document.createElementNS('http://www.w3.org/2000/svg','text');
+st.setAttribute('x','120'); st.setAttribute('y','145'); st.setAttribute('text-anchor','middle');
+st.setAttribute('font-size','11'); st.setAttribute('fill','#94A3B8'); st.setAttribute('font-weight','600');
+st.textContent = 'avatars';
+g.appendChild(st); donutSvg.appendChild(g);
+
+// Table
+const tableBody = document.querySelector('#detailTable tbody');
+schoolData.forEach(([comm, school, count, topCareer]) => {
+  const row = document.createElement('tr');
+  row.innerHTML = `<td>${comm}</td><td><strong>${school}</strong></td><td>${count}</td><td><span class="badge badge-teal">${topCareer}</span></td>`;
+  tableBody.appendChild(row);
+});
+</script>
+</body>
+</html>
